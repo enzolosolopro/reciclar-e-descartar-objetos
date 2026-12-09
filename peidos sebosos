@@ -1,0 +1,206 @@
+@bot.command()
+async def descarte(ctx):
+
+    await ctx.send(
+        "🌎 Escolha seu estado:\n"
+        "1 - Ceará\n"
+        "2 - São Paulo"
+    )
+
+    def verificar(m):
+        return m.author == ctx.author and m.channel == ctx.channel
+
+    resposta = await bot.wait_for("message", check=verificar)
+
+    # ==============================
+    # OPÇÃO 1 - CEARÁ
+    # ==============================
+
+    if resposta.content == "1":
+
+        await ctx.send(
+            "Você escolheu Ceará!\n"
+            "1 - Fortaleza\n"
+            "2 - Caucaia"
+        )
+
+        cidade = await bot.wait_for("message", check=verificar)
+
+        if cidade.content == "1":
+
+            # COLOQUE AQUI OS ENDEREÇOS DE FORTALEZA
+            await ctx.send(
+                "📍 Pontos de descarte em Fortaleza:\n"
+                "1 - COLOQUE AQUI O NOME DO LOCAL\n"
+                "2 - COLOQUE AQUI O ENDEREÇO"
+            )
+
+        elif cidade.content == "2":
+
+            # COLOQUE AQUI OS ENDEREÇOS DE CAUCAIA
+            await ctx.send(
+                "📍 Pontos de descarte em Caucaia:\n"
+                "1 - COLOQUE AQUI O NOME DO LOCAL\n"
+                "2 - COLOQUE AQUI O ENDEREÇO"
+            )
+
+        else:
+            await ctx.send("Opção inválida!")
+
+    # ==============================
+    # OPÇÃO 2 - SÃO PAULO
+    # ==============================
+
+    elif resposta.content == "2":
+
+        await ctx.send(
+            "Você escolheu São Paulo!\n"
+            "1 - Campinas\n"
+            "2 - Santos"
+        )
+
+        cidade = await bot.wait_for("message", check=verificar)
+
+        if cidade.content == "1":
+
+            # COLOQUE AQUI OS ENDEREÇOS DE CAMPINAS
+            await ctx.send(
+                "📍 Pontos de descarte em Campinas:\n"
+                "1 - COLOQUE AQUI O NOME DO LOCAL\n"
+                "2 - COLOQUE AQUI O ENDEREÇO"
+            )
+
+        elif cidade.content == "2":
+
+            # COLOQUE AQUI OS ENDEREÇOS DE SANTOS
+            await ctx.send(
+                "📍 Pontos de descarte em Santos:\n"
+                "1 - COLOQUE AQUI O NOME DO LOCAL\n"
+                "2 - COLOQUE AQUI O ENDEREÇO"
+            )
+
+        else:
+            await ctx.send("Opção inválida!")
+
+    else:
+        await ctx.send("Opção inválida! Digite 1 ou 2.")
+
+
+
+@bot.command()
+async def reciclar(ctx):
+
+    # MENU DE ESCOLHA DOS MATERIAIS
+    await ctx.send(
+        "♻️ O que você deseja reciclar?\n\n"
+        "1 - Garrafa PET (plástico)\n"
+        "2 - Papel e papelão\n"
+        "3 - Vidro\n"
+        "4 - Latas de alumínio\n"
+        "5 - Pilhas e baterias\n"
+        "6 - Roupas\n\n"
+        "Digite o número do material escolhido:"
+    )
+
+    def verificar(m):
+        return m.author == ctx.author and m.channel == ctx.channel
+
+    resposta = await bot.wait_for("message", check=verificar)
+
+    # OPÇÃO 1 - GARRAFA PET
+    if resposta.content == "1":
+
+        await ctx.send(
+            "🧴 Como reciclar garrafas PET:\n"
+            "1 - Esvazie a garrafa.\n"
+            "2 - Retire o excesso de sujeira.\n"
+            "3 - Amasse a garrafa para ocupar menos espaço.\n"
+            "4 - Coloque na coleta seletiva."
+        )
+
+    # OPÇÃO 2 - PAPEL E PAPELÃO
+    elif resposta.content == "2":
+
+        await ctx.send(
+            "📄 Como reciclar papel e papelão:\n"
+            "1 - Separe os papéis limpos e secos.\n"
+            "2 - Retire plásticos e outros materiais.\n"
+            "3 - Dobre ou organize o papelão.\n"
+            "4 - Coloque na coleta seletiva."
+        )
+
+    # OPÇÃO 3 - VIDRO
+    elif resposta.content == "3":
+
+        await ctx.send(
+            "🍾 Como reciclar vidro:\n"
+            "1 - Separe garrafas e potes de vidro.\n"
+            "2 - Esvazie os recipientes.\n"
+            "3 - Não misture com lixo comum.\n"
+            "4 - Procure um ponto de coleta de vidro.\n"
+            "Atenção: não quebre o vidro!"
+        )
+
+    # OPÇÃO 4 - LATAS DE ALUMÍNIO
+    elif resposta.content == "4":
+
+        await ctx.send(
+            "🥫 Como reciclar latas de alumínio:\n"
+            "1 - Esvazie a lata.\n"
+            "2 - Retire o excesso de resíduos.\n"
+            "3 - Coloque na coleta seletiva."
+        )
+
+    # OPÇÃO 5 - PILHAS E BATERIAS
+    elif resposta.content == "5":
+
+        await ctx.send(
+            "🔋 Como descartar pilhas e baterias:\n"
+            "1 - Não coloque no lixo comum.\n"
+            "2 - Não abra ou danifique as pilhas.\n"
+            "3 - Leve até um ponto de coleta específico."
+        )
+
+    # OPÇÃO 6 - ROUPAS
+    elif resposta.content == "6":
+
+        await ctx.send(
+            "👕 Como reaproveitar roupas:\n"
+            "1 - Separe as roupas que não utiliza.\n"
+            "2 - Se estiverem em boas condições, doe.\n"
+            "3 - Se estiverem danificadas, procure "
+            "um ponto de coleta têxtil."
+        )
+
+    # CASO A PESSOA DIGITE UMA OPÇÃO INVÁLIDA
+    else:
+
+        await ctx.send(
+            "❌ Opção inválida! Digite um número de 1 a 6."
+        )
+
+    
+# COMANDO DE DESAFIOS AMBIENTAIS
+@bot.command()
+async def desafio(ctx):
+
+    desafios = [
+        "♻️ DESAFIO 1: Passe um dia separando corretamente o lixo produzido por você!",
+
+        "🌳 DESAFIO 2: Plante uma árvore ou cuide de uma planta!",
+
+        "💧 DESAFIO 3: Evite desperdiçar água durante todo o dia!",
+
+        "🚯 DESAFIO 4: Recolha resíduos em um local seguro e descarte corretamente!",
+
+        "🔋 DESAFIO 5: Separe pilhas usadas e procure um ponto de coleta adequado!"
+    ]
+
+    desafio_escolhido = random.choice(desafios)
+
+    await ctx.send(
+        f"🌎 Olá, {ctx.author.mention}!\n"
+        "Seu desafio ambiental de hoje é:\n\n"
+        f"{desafio_escolhido}\n\n"
+        "Boa sorte! Vamos cuidar do planeta! 🌱"
+    )
